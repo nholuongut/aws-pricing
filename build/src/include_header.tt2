@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en" data-bs-theme="dark">
+<head>
+<title>[% IF title %][% title %][% ELSE %][% site.title %][% END %]</title>
+[% IF url %]<link rel="canonical" href="[% site.url %][% url %]">[% END %]
+[% PROCESS include_favicon.tt2 %]
+<link rel="stylesheet" href="[% site.bootstrap.css %]">
+<link rel="stylesheet" href="[% site.bootstrapTable.css %]">
+<link rel="stylesheet" href="[% site.bootstrapTableStickyHeader.css %]">
+[% PROCESS include_meta.tt2 %]
+<style>
+.ghz::after     { content: " GHz"; }
+.usd::before    { content: "$"; }
+.gb::after      { content: " GB"; }
+.mbitps::after  { content: " Mbps"; }
+.mbyteps::after { content: " MBps"; }
+</style>
+</head>
+<body>
+<header>
+	<nav class="navbar navbar-expand-lg bg-body-tertiary">
+		<div class="container-fluid">
+			<a class="navbar-brand mb-0 h1" href="/">
+				<span class="d-none d-lg-block">Amazon Web Services 💸 Pricing</span>
+				<span class="d-lg-none">AWS 💸 Pricing</span>
+			</a>
+			<ul class="navbar-nav me-auto mb-2 mb-lg-0 d-none d-lg-block">
+				<li class="nav-item dropdown">
+					<a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">More Tools</a>
+					<ul class="dropdown-menu">
+						<li><a class="dropdown-item" href="https://ami.nkn-it.de/">Amazon Machine Images (AMIs)</a></li>
+						<li><hr class="dropdown-divider"></li>
+						<li><a class="dropdown-item" href="https://gcloud-compute.com/">Google Compute Engine Machine Type Comparison</a></li>
+						<li><a class="dropdown-item" href="https://gcloud-iam.nkn-it.de/">Google Cloud Identity and Access Management (IAM)</a></li>
+					</ul>
+				</li>
+			</ul>
+			<div class="text-end">
+				<div class="d-none d-lg-block">
+					<a class="btn btn-success" href="/picker.html" role="button">✅ Instance Picker</a>
+					<a class="btn btn-primary" href="/download.html" role="button">💾 Download</a>
+				</div>
+				<div class="d-lg-none">
+					<a class="btn btn-success" href="/picker.html" role="button">✅</a>
+					<a class="btn btn-primary" href="/download.html" role="button">💾</a>
+				</div>
+			</div>
+		</div>
+	</nav>
+</header>
+<div class="container-fluid">
+<main>
+
+<div class="alert alert-light alert-dismissible mt-2" role="alert" id="please-star-on-github">
+	Spread the word and help others discover this webapp.
+	Show some ❤️ with a <a href="https://github.com/Cyclenerd/aws-pricing" target="_blank">⭐ on GitHub</a>!
+	<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close" tabindex="-1"></button>
+</div>
+<script>
+var myGitHubAlert = document.getElementById('please-star-on-github');
+let cookie = decodeURIComponent(document.cookie); // Get cookie
+if (cookie.search('hideGitHubAlert') >= 0) {
+	myGitHubAlert.classList.add("visually-hidden");
+}
+myGitHubAlert.addEventListener('closed.bs.alert', function () {
+	const d = new Date();
+	d.setTime(d.getTime() + (30*24*60*60*1000)); // 30 day
+	document.cookie = "hideGitHubAlert=true;expires="+d.toUTCString()+";SameSite=Strict;Secure";
+	console.log('GitHub alert closed');
+})
+</script>
+
+<div class="row mt-2 mb-2">
+<div class="col">
+<ul class="nav nav-tabs">
+	<li class="nav-item">
+		<a [% IF template.name == 'index.tt2' %]class="nav-link active" aria-current="page"[% ELSE %]class="nav-link"[% END %] href="/">👋 Hi</a>
+	</li>
+	<li class="nav-item">
+		<a [%- IF
+				template.name == 'instance.tt2' ||
+				template.name == 'instances.tt2' ||
+				template.name == 'intel.tt2' ||
+				template.name == 'amd.tt2' ||
+				template.name == 'aws-graviton.tt2' ||
+				template.name == 'apple-silicon.tt2' ||
+				template.name == 'gpu.tt2' ||
+				template.name == 'sap.tt2' ||
+				template.name == 'sap-hana.tt2'
+			-%]class="nav-link active" aria-current="page"[% ELSE %]class="nav-link"[% END %]
+			href="/instances.html">Instance Types</a>
+	</li>
+	<li class="nav-item">
+		<a [%- IF
+				template.name == 'location.tt2' ||
+				template.name == 'locations.tt2' ||
+				template.name == 'regions.tt2' ||
+				template.name == 'local-zones.tt2' ||
+				template.name == 'wavelength-zones.tt2'
+			-%]class="nav-link active" aria-current="page"[% ELSE %]class="nav-link"[% END %]
+			href="/locations.html">Locations</a>
+	</li>
+</ul>
+</div> <!-- // col -->
+</div> <!-- // row -->
